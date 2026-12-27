@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #07070A;
+  --color-surface: #0D0D13;
+  --color-surface-elevated: #13131C;
+  --color-violet-glow: #7C5CFF;
+  --color-pink-glow: #FF4D8D;
+}
+
+@layer base {
+  html {
+    background-color: #07070A;
+    color: #F5F5FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #07070A;
+    color: #F5F5FA;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #7C5CFF;
+  }
+}
+
+/* Signature gradient text for key headline words */
+.text-vk-gradient {
+  background: linear-gradient(110deg, #B7A4FF 0%, #7C5CFF 42%, #FF4D8D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}
+
+/* Glassmorphism surfaces (single-level elevation, subtle 1px border) */
+.vk-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.vk-glass-strong {
+  background: linear-gradient(180deg, rgba(16, 16, 24, 0.86) 0%, rgba(10, 10, 15, 0.82) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+/* Interactive hover spotlight on glass cards */
+.vk-card-hover {
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.vk-card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(124, 92, 255, 0.14),
+    rgba(255, 77, 141, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vk-card-hover:hover::before {
+  opacity: 1;
+}
+
+.vk-card-hover:hover {
+  border-color: rgba(167, 139, 250, 0.34);
+  box-shadow: 0 22px 54px -26px rgba(124, 92, 255, 0.35), 0 0 0 1px rgba(255, 77, 141, 0.12) inset;
+}
+
+/* Animated gradient border for primary hero CTA */
+@property --vk-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.vk-gradient-border-btn {
+  position: relative;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--vk-angle),
+    #7C5CFF,
+    #FF4D8D,
+    #B7A4FF,
+    #FF4D8D,
+    #7C5CFF
+  );
+  animation: vk-border-spin 5s linear infinite;
+  box-shadow: 0 12px 38px -12px rgba(124, 92, 255, 0.55);
+}
+
+.vk-gradient-border-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.92), rgba(255, 77, 141, 0.88));
+  color: #FFFFFF;
+  transition: background 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-gradient-border-btn:hover .vk-gradient-border-btn-inner {
+  background: linear-gradient(135deg, #8B6EFF, #FF5E99);
+}
+
+@keyframes vk-border-spin {
+  to {
+    --vk-angle: 360deg;
+  }
+}
+
+/* Ambient drifting gradient orbs */
+@keyframes vk-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.08);
+  }
+}
+
+@keyframes vk-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, -5vh, 0) scale(1.1);
+  }
+}
+
+@keyframes vk-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -4vh, 0) scale(1.05);
+  }
+}
+
+.vk-orb-a {
+  animation: vk-drift-a 22s ease-in-out infinite;
+}
+
+.vk-orb-b {
+  animation: vk-drift-b 26s ease-in-out infinite;
+}
+
+.vk-orb-c {
+  animation: vk-drift-c 30s ease-in-out infinite;
+}
+
+/* Floating hero glass cards bobbing */
+@keyframes vk-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes vk-float-delayed {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.vk-float-1 {
+  animation: vk-float-slow 6.4s ease-in-out infinite;
+}
+
+.vk-float-2 {
+  animation: vk-float-delayed 7.6s ease-in-out -2.2s infinite;
+}
+
+.vk-float-3 {
+  animation: vk-float-slow 8.2s ease-in-out -4s infinite;
+}
+
+/* Fade-and-rise scroll reveal */
+.vk-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1), transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-reveal.vk-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle page transition */
+@keyframes vk-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vk-page-enter {
+  animation: vk-page-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle background architectural grid */
+.vk-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+}
+
+/* Refined horizontal scrollbar for work strip */
+.vk-scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 92, 255, 0.45) rgba(255, 255, 255, 0.04);
+}
+
+.vk-scroll-x::-webkit-scrollbar {
+  height: 6px;
+}
+
+.vk-scroll-x::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.vk-scroll-x::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.6), rgba(255, 77, 141, 0.6));
+  border-radius: 999px;
+}
+
+/* Success checkmark draw */
+@keyframes vk-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.vk-check-path {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: vk-check-draw 520ms 120ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .vk-orb-a,
+  .vk-orb-b,
+  .vk-orb-c,
+  .vk-float-1,
+  .vk-float-2,
+  .vk-float-3,
+  .vk-gradient-border-btn,
+  .vk-page-enter,
+  .vk-check-path {
+    animation: none !important;
+  }
+
+  .vk-check-path {
+    stroke-dashoffset: 0;
+  }
+
+  .vk-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .vk-card-hover {
+    transition: border-color 180ms ease;
+  }
+}
